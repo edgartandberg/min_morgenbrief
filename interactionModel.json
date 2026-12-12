@@ -1,0 +1,208 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "my morning briefing",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NextIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.PauseIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.YesIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NoIntent",
+          "samples": []
+        },
+        {
+          "name": "BriefingIntent",
+          "slots": [],
+          "samples": [
+            "my briefing",
+            "the briefing",
+            "give me my briefing",
+            "give me the briefing",
+            "start my briefing",
+            "play my briefing",
+            "good morning",
+            "what's new today",
+            "what's happening today",
+            "everything"
+          ]
+        },
+        {
+          "name": "WeatherIntent",
+          "slots": [],
+          "samples": [
+            "weather",
+            "the weather",
+            "for the weather",
+            "what's the weather",
+            "what is the weather like",
+            "how cold is it",
+            "how warm is it",
+            "what's the temperature",
+            "temperature",
+            "forecast",
+            "the forecast",
+            "what's the forecast",
+            "will it rain",
+            "will it snow",
+            "do I need an umbrella"
+          ]
+        },
+        {
+          "name": "NewsIntent",
+          "slots": [
+            {
+              "name": "source",
+              "type": "NEWS_SOURCE"
+            }
+          ],
+          "samples": [
+            "{source}",
+            "{source} news",
+            "the {source} news",
+            "for {source}",
+            "for {source} news",
+            "for the {source} news",
+            "news from {source}",
+            "what's in {source}",
+            "what's new in {source}",
+            "what's the latest {source} news",
+            "tell me the {source} news",
+            "just the news",
+            "the news",
+            "news",
+            "headlines",
+            "the headlines"
+          ]
+        },
+        {
+          "name": "MoreNewsIntent",
+          "slots": [],
+          "samples": [
+            "more",
+            "more news",
+            "more stories",
+            "more headlines",
+            "what else",
+            "anything else",
+            "keep going",
+            "continue",
+            "go on"
+          ]
+        },
+        {
+          "name": "TellMeMoreIntent",
+          "slots": [],
+          "samples": [
+            "tell me more",
+            "tell me more about that",
+            "more about that",
+            "more about this story",
+            "more details",
+            "details",
+            "go deeper",
+            "what happened"
+          ]
+        },
+        {
+          "name": "CommuteIntent",
+          "slots": [],
+          "samples": [
+            "my bus",
+            "the bus",
+            "when is my bus",
+            "when's my bus",
+            "when do I need to leave",
+            "when should I leave",
+            "when do I have to leave for work",
+            "which bus should I take",
+            "when is my bus to work",
+            "when is my bus to the office",
+            "bus to work",
+            "bus to the office",
+            "office bus",
+            "my office bus",
+            "when does the twenty eight leave"
+          ]
+        }
+      ],
+      "types": [
+        {
+          "name": "NEWS_SOURCE",
+          "values": [
+            {
+              "id": "norway",
+              "name": {
+                "value": "norwegian",
+                "synonyms": [
+                  "norway",
+                  "nrk",
+                  "local",
+                  "domestic",
+                  "norwegian news"
+                ]
+              }
+            },
+            {
+              "id": "world",
+              "name": {
+                "value": "world",
+                "synonyms": [
+                  "washington post",
+                  "the washington post",
+                  "international",
+                  "american",
+                  "us",
+                  "global",
+                  "politics"
+                ]
+              }
+            },
+            {
+              "id": "sports",
+              "name": {
+                "value": "sports",
+                "synonyms": [
+                  "sport",
+                  "espn",
+                  "football",
+                  "soccer",
+                  "basketball",
+                  "scores"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
