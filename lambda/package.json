@@ -1,0 +1,13 @@
+{
+  "name": "morning-briefing-alexa",
+  "version": "1.0.0",
+  "description": "Alexa skill: morning weather (MET Norway) and news from NRK, The Washington Post and ESPN",
+  "main": "index.js",
+  "dependencies": {
+    "ask-sdk-core": "^2.14.0",
+    "ask-sdk-model": "^1.86.0"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-translate": "^3.1189.0"
+  }
+}

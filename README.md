@@ -22,8 +22,9 @@ Nyheter hentes fra RSS-strømmer, vær fra MET Norway og bussinformasjon fra Ent
 |---|---|
 | [`interactionModel.json`](./interactionModel.json) | Alexa-modell for stemmekommandoer |
 | [`morning-briefing-lambda.zip`](./morning-briefing-lambda.zip) | Ferdig Lambda-pakke med `index.js`, øvrige JavaScript-filer og avhengigheter |
+| [`lambda/`](./lambda/) | Lesbar JavaScript-kildekode og `package.json` for Lambda-funksjonen |
 
-JavaScript-kildekoden ligger inne i ZIP-pakken, ikke i en egen `lambda/`-mappe.
+ZIP-filen er klar til opplasting til AWS Lambda. Kildekoden ligger også separat i `lambda/`, slik at den er enkel å lese og endre.
 
 ## Tilpass sted og buss
 
@@ -34,19 +35,17 @@ Standardoppsettet bruker Trondheim, kontordager mandag og onsdag, busslinje 28, 
 | Værsted | Lambda-miljøvariablene `WEATHER_PLACE`, `WEATHER_LAT` og `WEATHER_LON` |
 | Kontakt for MET Norway | Lambda-miljøvariabelen `CONTACT_EMAIL` (e-postadresse eller nettsted) |
 | Hjemme- og kontorstopp | Lambda-miljøvariablene `HOME_STOP` og `OFFICE_STOP` (Entur/NSR StopPlace-ID-er) |
-| Kontordager, busslinje, ankomsttid og gangtid | Endre verdiene i `COMMUTE` øverst i `index.js` i ZIP-pakken |
+| Kontordager, busslinje, ankomsttid og gangtid | Endre verdiene i `COMMUTE` øverst i [`lambda/index.js`](./lambda/index.js) |
 
-Stopp-ID-er kan finnes på [Enturs stoppestedsøk](https://stoppested.entur.org). For å endre `COMMUTE` må du pakke ut ZIP-filen, redigere `index.js` og lage en ny ZIP fra mappen der filene ligger på arkivets rot:
+Stopp-ID-er kan finnes på [Enturs stoppestedsøk](https://stoppested.entur.org). For å endre `COMMUTE`, rediger `lambda/index.js`. Lag deretter en ny distribusjonspakke fra kildekoden:
 
 ```bash
-mkdir lambda-edit
-cd lambda-edit
-unzip ../morning-briefing-lambda.zip
-# Rediger index.js
+cd lambda
+npm install
 zip -r ../morning-briefing-lambda-custom.zip .
 ```
 
-Ikke legg personlig e-postadresse eller private reiseopplysninger inn i en offentlig kopi av koden.
+Kommandoen tar med `node_modules` som Lambda trenger. Ikke legg personlig e-postadresse eller private reiseopplysninger inn i en offentlig kopi av koden.
 
 ## Installer skillen på din egen Alexa
 
@@ -56,7 +55,7 @@ Du trenger en Amazon Developer-konto, en AWS-konto og en Alexa-enhet eller Alexa
 
 1. I AWS-konsollen, velg regionen **Europe (Ireland) / `eu-west-1`**. Gå til **Lambda → Create function → Author from scratch**.
 2. Gi funksjonen navnet `morning-briefing`, velg runtime **Node.js 22.x**, og opprett funksjonen.
-3. Under **Code → Upload from → .zip file**, last opp [`morning-briefing-lambda.zip`](./morning-briefing-lambda.zip) og lagre. `index.js` skal ligge på toppen av ZIP-arkivet.
+3. Under **Code → Upload from → .zip file**, last opp [`morning-briefing-lambda.zip`](./morning-briefing-lambda.zip) og lagre. Alternativt kan du lage en ny pakke fra `lambda/`-mappen som beskrevet over. `index.js` skal ligge på toppen av ZIP-arkivet.
 4. Under **Configuration → General configuration → Edit**, sett timeout til **8 sekunder** og minne til **256 MB**.
 5. Under **Configuration → Environment variables**, legg til:
 
@@ -92,7 +91,7 @@ I Alexa-appen går du til **More → Routines → +**. Velg for eksempel en stem
 
 Skillen rangerer saker etter plassering i RSS-strømmen, hvor ferske de er og om de nevner interesseordene i `NEWS.interests`. Saker eldre enn 24 timer og saker som treffer `NEWS.avoid` eller `NEWS.avoidLinks`, filtreres bort. Duplikater fra ulike strømmer fjernes. Oppsummeringen som leses opp, bygger på overskrift og RSS-strømmens egen beskrivelse. Hvis NRK-oversettelsen feiler, utelates den saken og andre engelskspråklige saker kan fylle plassen.
 
-Kilder, antall saker, interesseord og filtre kan tilpasses i `NEWS` øverst i `index.js` i ZIP-pakken. Rangeringen er vanlig, regelbasert kode; ingen AI-modell velger sakene.
+Kilder, antall saker, interesseord og filtre kan tilpasses i `NEWS` øverst i [`lambda/index.js`](./lambda/index.js). Rangeringen er vanlig, regelbasert kode; ingen AI-modell velger sakene.
 
 ## Merknader
 
