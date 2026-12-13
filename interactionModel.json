@@ -1,7 +1,7 @@
 {
   "interactionModel": {
     "languageModel": {
-      "invocationName": "my morning briefing",
+      "invocationName": "morning compass",
       "intents": [
         {
           "name": "AMAZON.CancelIntent",

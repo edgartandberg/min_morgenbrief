@@ -4,17 +4,17 @@ En engelskspråklig Alexa-skill som samler buss, vær og nyheter i én morgenbri
 
 ## Hva skillen gjør
 
-Si **«Alexa, open my morning briefing»** for å høre:
+Si **«Alexa, open Morning Compass»** for å høre:
 
 1. På mandager og onsdager før kl. 09:00: hvilken buss 28 du kan ta fra hjemmestoppet for å komme til kontoret ved Pirbadet i tide, hvor lenge det er til avgang, og avgangen før.
 2. Været i Trondheim: temperaturen nå, resten av dagen, nedbør, vind og et kort blikk på morgendagen.
 3. Fem nyhetssaker: vanligvis to fra NRK, to fra The Washington Post og én fra ESPN. NRK-tekst oversettes til engelsk. Be om **«more news»**, **«next»**, **«tell me more»** eller **«stop»** for å styre videre. Alexa-appen viser lenker til sakene.
 
-Du kan også si **«Alexa, ask my morning briefing when is my bus»**, **«…for the weather»**, **«…for sports»**, **«…for Norwegian news»** eller **«…for world news»**.
+Du kan også si **«Alexa, ask Morning Compass when is my bus»**, **«…for the weather»**, **«…for sports»**, **«…for Norwegian news»** eller **«…for world news»**.
 
 Nyheter hentes fra RSS-strømmer, vær fra MET Norway og bussinformasjon fra Entur. Ingen API-nøkler eller generativ AI-modell brukes. NRK-oversettelse bruker Amazon Translate gjennom AWS-kontoen din. Kodekommentaren anslår omtrent **0,30 USD per måned** ved vanlig daglig bruk etter eventuell gratisperiode; faktisk kostnad avhenger av bruk og gjeldende AWS-priser. Nyhetsresultater mellomlagres i opptil ti minutter mens Lambda-funksjonen er varm.
 
-**Tale, eksempelsetninger og aktiveringsnavn er på engelsk.** Modellen bruker aktiveringsnavnet **«my morning briefing»**.
+**Tale, eksempelsetninger og aktiveringsnavn er på engelsk.** Modellen bruker aktiveringsnavnet **«Morning Compass»**, som er tydeligere atskilt fra Alexas innebygde Flash Briefing.
 
 ## Filene i dette repoet
 
@@ -79,13 +79,13 @@ Du trenger en Amazon Developer-konto, en AWS-konto og en Alexa-enhet eller Alexa
 3. Gå til **Build → Interaction Model → JSON Editor**, lim inn innholdet i [`interactionModel.json`](./interactionModel.json), lagre og velg **Build skill**.
 4. Gå til **Build → Endpoint**, velg AWS Lambda, lim inn Lambda-ARN-en i Europa-feltet og lagre. Kopier skill-ID-en som vises.
 5. Gå tilbake til Lambda, legg til en **Alexa Skills Kit**-utløser og oppgi skill-ID-en.
-6. I Alexa Developer Console, åpne **Test**, slå på testing for **Development** og prøv `open my morning briefing`.
+6. I Alexa Developer Console, åpne **Test**, slå på testing for **Development** og prøv `open Morning Compass`.
 
 Skillen i utviklingsmodus er tilgjengelig på Echo-enheter og i Alexa-appen som bruker samme Amazon-konto. Den trenger ikke publiseres i Alexa Skills Store.
 
 ### 3. Kjør den automatisk om morgenen (valgfritt)
 
-I Alexa-appen går du til **More → Routines → +**. Velg for eksempel en stemmekommando som **«good morning»** eller at alarmen avsluttes som utløser. Legg til en tilpasset handling: **«open my morning briefing»**.
+I Alexa-appen går du til **More → Routines → +**. Velg for eksempel en stemmekommando som **«good morning»** eller at alarmen avsluttes som utløser. Legg til en tilpasset handling: **«open Morning Compass»**.
 
 ## Hvordan nyhetene velges
 
